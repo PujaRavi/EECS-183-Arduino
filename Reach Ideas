@@ -1,16 +1,14 @@
-----Space Invader Ideas----
+- Add delay after shooting
 
-Boss Fight
-Invaders shoot back
+Powerups
+  - powerup class
+    - 1up
+    - stronger cannonball/strength
+      - add damage datavalue to cannonball class
+    - do 1 damage to all invader
+      - make them flash, do this in invader class
+    - add powerup drop to die method of invader class
+
 Invaders move side to side
-Death/Hit animation for invaders
-an additional player (multiplayer gameplay)
-new designed cannonballs for each level
-powerups
-scoring system/leaderboard
-
-
-
-----Different Game/Project Ideas----
-
-Frogger
+  - change invader move in update method, make random
+  - reduce row size by 1 and recenter
