@@ -3,8 +3,10 @@
 Powerups
   - powerup class
     - 1up
+      -player flashes green
     - stronger cannonball/strength
       - add damage datavalue to cannonball class
+      - change cannonball color based on damage value
     - do 1 damage to all invader
       - make them flash, do this in invader class
     - add powerup drop to die method of invader class
