@@ -12,5 +12,5 @@ Powerups
     - add powerup drop to die method of invader class
 
 Invaders move side to side
-  - change invader move in update method, make random
+  - change invader move in update method
   - reduce row size by 1 and recenter
