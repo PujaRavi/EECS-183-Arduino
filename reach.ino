@@ -350,6 +350,38 @@ class Player {
     }
 };
 
+class Powerup {
+  public:
+    // Constructor
+    Powerup() {
+
+    }
+
+    void tick() {
+      // decrements duration
+    }
+
+    void set_type() {
+
+    }
+
+    void set_duration() {
+
+    }
+
+    void get_type() {
+
+    }
+
+    void get_duration() {
+
+    }
+
+  private:
+    int type;
+    int duration;
+};
+
 class Game {
   public:
     Game() {
