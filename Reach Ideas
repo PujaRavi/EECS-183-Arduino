@@ -1,15 +1,23 @@
-- Add delay after shooting
-
 Powerups
   - powerup class
-    - 1up
-      -player flashes green
-    - stronger cannonball/strength
-      - add damage datavalue to cannonball class
+    - One Up (type 0, duration 0)
+      - player gains additional life
+      - player flashes green on pickup (implement in Player class)
+
+    - Strength (type 1, duration TBD)
+      - cannonball does more damage
+      - add damage data member to Cannonball class
       - change cannonball color based on damage value
-    - do 1 damage to all invader
-      - make them flash, do this in invader class
-    - add powerup drop to die method of invader class
+      - update Invader.hit() method to take damage based on cannonball damage value
+
+    - Weaken Invaders (type 2, duration TBD)
+      - All invaders take 1 damage 
+      - Make invaders flash
+      - ALTERNATIVE SUGGESTION: all invaders are temporarily reduced to 1 strength (I think this would be easier to implement and more interesting for gameplay)
+
+    - add chance to drop powerup in Invader.hit() method
+
+    - SUGGESTION: Move player up 1 pixel and add a visual timer to the bottom row of the screen that shows powerup duration (potentially add a life counter as well)
 
 Invaders move side to side
   - implement in invader.move() method
