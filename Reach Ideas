@@ -12,5 +12,5 @@ Powerups
     - add powerup drop to die method of invader class
 
 Invaders move side to side
-  - change invader move in update method
+  - implement in invader.move() method
   - reduce row size by 1 and recenter
