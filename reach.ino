@@ -405,8 +405,10 @@ class Powerup {
         powerup.on_one_up(player);
         duration = 0;
       } else if (type == 1) {
+        powerup.on_strong_ball(ball);
         duration = 5000;
       } else if (type == 2) {
+        powerup.weaken_invaders(game);
         duration = 5000;
       }
 
@@ -450,6 +452,11 @@ class Powerup {
     void on_strong_ball(Cannonball &ball) {
       if (type == 1) {
         ball.set_damage(2);
+      }
+    }
+    void weaken_invaders(Game &game) {
+      if (type == 2) {
+        game.weaken();
       }
     }
 
