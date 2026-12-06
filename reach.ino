@@ -433,11 +433,6 @@ class Powerup {
         ball.set_damage(2);
       }
     }
-    void weaken_invaders(Game &game) {
-      if (type == 2) {
-        game.weaken();
-      }
-    }
 
   private:
     int type;
@@ -555,7 +550,7 @@ class Game {
                     powerup.set_duration(5000);
                   } else if (powerup.get_type() == 2) {
                     // weaken
-                    weaken_invaders(game);
+                    weaken();
                     powerup.set_duration(5000);
                   }
                 powerup.set_type(random(0,3));
@@ -580,7 +575,7 @@ class Game {
                     powerup.set_duration(5000);
                   } else if (powerup.get_type() == 2) {
                     // weaken
-                    weaken_invaders(game);
+                    weaken();
                     powerup.set_duration(5000);
                   }
                 powerup.set_type(random(0,3));
