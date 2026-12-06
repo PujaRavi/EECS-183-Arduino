@@ -641,6 +641,7 @@ class Game {
       }
       enemy_time = millis();
       ball_time = millis();
+      ball.set_damage(1);
     }
 
   private:
