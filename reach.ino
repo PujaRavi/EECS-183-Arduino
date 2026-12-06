@@ -109,6 +109,7 @@ class Invader {
         move_left = false;
       } else {
         x += 2;
+        move_left = true;
       }
     }
     
@@ -445,7 +446,7 @@ class Powerup {
       if (type == 2)
         game.weaken();
     }
-}
+
   private:
     int type;
     int duration;
