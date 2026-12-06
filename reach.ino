@@ -564,7 +564,23 @@ class Game {
               ball.hit();
               
               if (enemies[i].get_strength() <= 0) {
-                powerup.drop();
+                if (random(0,10) >= 0) {
+                  // Power up drops
+                  if (type == 0) {
+                    // one up
+                    powerup.on_one_up(player);
+                    powerup.set_duration(0);
+                  } else if (type == 1) {
+                    // strength
+                    powerup.on_strong_ball(ball);
+                    powerup.set_duration(5000);
+                  } else if (type == 2) {
+                    // weaken
+                    weaken_invaders(game);
+                    powerup.set_duration(5000);
+                  }
+                powerup.set_type(random(0,3));
+                }
               }
 
             } else if ((x_difference == 1 || x_difference == 2) && ball.get_y() <= enemy_y + 2) {
@@ -573,7 +589,23 @@ class Game {
               ball.hit();
 
               if (enemies[i].get_strength() <= 0) {
-                powerup.drop();
+                if (random(0,10) >= 0) {
+                  // Power up drops
+                  if (type == 0) {
+                    // one up
+                    powerup.on_one_up(player);
+                    powerup.set_duration(0);
+                  } else if (type == 1) {
+                    // strength
+                    powerup.on_strong_ball(ball);
+                    powerup.set_duration(5000);
+                  } else if (type == 2) {
+                    // weaken
+                    weaken_invaders(game);
+                    powerup.set_duration(5000);
+                  }
+                powerup.set_type(random(0,3));
+                }
               }
             }
           }
