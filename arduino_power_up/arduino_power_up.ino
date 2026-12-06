@@ -181,10 +181,12 @@ class Cannonball {
       x = 0;
       y = 0;
       fired = false;
+      damage = 1;
     }
     
     // resets private data members to initial values
     // Puts ball back to how it started (not flying, 0,0)
+    // Does not reset damage so powerup doesn't end after 1 shot
     void reset() {
       erase();
       x = 0;
@@ -206,16 +208,27 @@ class Cannonball {
     bool has_been_fired() const {
       return fired;
     }
+
+
+    // how much strength one hit takes off invader
+    int get_damage() const {
+      return damage;
+    }
+
+    // Game call set damage(2) when power up starts, (1) when its done
+    void set_damage(int damage_arg) {
+      damage = damage_arg;
+    }
     
     // sets private data members
     // Launches ball from a starting spot
     // Game calls this when button pressed, passing in spot
     // above cannon's barrel
     void fire(int x_arg, int y_arg) {
-      if (!fired) {
-        x = x_arg;
-        y = y_arg;
-        fired = true;
+    if (!fired) {
+      x = x_arg;
+      y = y_arg;
+      fired = true;
       }
     }
     
@@ -230,8 +243,7 @@ class Cannonball {
 
       y = y - 1;
 
-      // ball is 2 LED tall this is lower one
-      int bottomLED = y + 1; 
+      int bottomLED = y + 1; // ball is 2 LED tall this is lower one
       if (bottomLED < 0) {
         fired = false;
       }
@@ -246,10 +258,15 @@ class Cannonball {
     
     // draws the Cannonball, if it is fired
     // Lights up ball on screen
+    // orange normal, white power up
     void draw() {
       if (fired) {
-        matrix.drawPixel(x, y, ORANGE.to_333());
-        matrix.drawPixel(x, y + 1, ORANGE.to_333());
+        Color shotColor = ORANGE;
+        if (damage > 1) {
+          shotColor = WHITE;
+        }
+        matrix.drawPixel(x, y, shotColor.to_333());
+        matrix.drawPixel(x, y + 1, shotColor.to_333());
       }
     }
     
@@ -263,10 +280,10 @@ class Cannonball {
     }
 
   private:
-    // y is the coordinate of the top of the cannonball
     int x;
     int y;
     bool fired;
+    int damage;
 };
 
 class Player {
