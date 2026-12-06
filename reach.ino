@@ -322,11 +322,11 @@ class Player {
     
     // setter
     void set_x(int x_arg) {
-      if(x_arg < 0) {
-        x = 0;
+      if(x_arg < 1) {
+        x = 1;
       }
-      else if (x_arg > 31) {
-        x = 31;
+      else if (x_arg > 30) {
+        x = 30;
       }
       else {
         x = x_arg;
@@ -478,7 +478,7 @@ class Game {
     void update(int potentiometer_value, bool button_pressed) {
 
       // Update player position
-      int player_x = map(potentiometer_value, 0, 1023, 0, 31);
+      int player_x = map(potentiometer_value, 0, 1023, 1, 30);
 
       if (player_x != player.get_x()) {
         player.erase();
