@@ -339,6 +339,13 @@ class Player {
       draw_with_rgb(BLACK);
     }
 
+    void one_up() {
+      lives++;
+      draw_with_rgb(GREEN);
+      delay(300);
+      draw();
+    }
+
   private:
     // The x,y coordinate is the top center piece of the player
     int x;
@@ -399,6 +406,12 @@ class Powerup {
 
     int get_duration() {
       return duration;
+    }
+
+    void on_one_up(Player &player) {
+      if (type == 0) {
+        player.one_up();
+      }
     }
   private:
     int type;
