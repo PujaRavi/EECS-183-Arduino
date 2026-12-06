@@ -444,6 +444,13 @@ class Powerup {
         player.one_up();
       }
     }
+
+    void on_strong_ball(Cannonball &ball) {
+      if (type == 1) {
+        ball.set_damage(2);
+      }
+    }
+
   private:
     int type;
     int duration;
