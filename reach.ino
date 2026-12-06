@@ -364,30 +364,42 @@ class Player {
 class Powerup {
   public:
     // Constructor
-    Powerup() {
-
+   Powerup() {
+      type = random(0,3);
+      if (type == 0) {
+        duration = 0;
+      } else if (type == 1) {
+        duration = 5000;
+      } else if (type == 2) {
+        duration = 5000;
+      }
     }
 
     void tick() {
       // decrements duration
+      if (duration > 0) {
+        duration -= 1000;
+      }
+      return;
     }
 
-    void set_type() {
-
+    void set_type(int input) {
+      type = input;
+      return;
     }
 
-    void set_duration() {
-
+    void set_duration(int input) {
+      duration = input;
+      return;
     }
 
-    void get_type() {
-
+    int get_type() {
+      return type;
     }
 
-    void get_duration() {
-
+    int get_duration() {
+      return duration;
     }
-
   private:
     int type;
     int duration;
