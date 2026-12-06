@@ -446,27 +446,23 @@ class Game {
     }
 
     void weaken() {
-      int oldStrength[NUM_ENEMIES];
-        for (int i = 0; i < NUM_ENEMIES; i++) {
-          oldStrength[i] = enemies[i].get_strength();
-        }
-        for (int j = 0; j < 3; j++) {
-          for(int i = 0; i < NUM_ENEMIES; i++){
-            if(oldStrength[i] > 0){
-              enemies[i].set_strength(oldStrength[i] - 1);
-            }
-          }
-        delay(333);
-          for(int i = 0; i < NUM_ENEMIES; i++){
-            enemies[i].set_strength(oldStrength[i]);
-          }
-        delay(333);
-        }
-    for(int i = 0; i < NUM_ENEMIES; i++){
-      if(enemies[i].get_strength() > 0){
-      enemies[i].set_strength(oldStrength[i] - 1);
+      const int WEAKEN_TIME = millis();
+      int old_strength[NUM_ENEMIES];
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+          old_strength[i] = enemies[i].get_strength();
       }
-    }
+      for (int i = 0; i < NUM_ENEMIES; i++){
+        if(enemies[i].get_strength() > 0){
+        enemies[i].set_strength(1);
+        }
+      }
+      if (millis() - WEAKEN_TIME >= powerup.get_duration()){
+      for(int i = 0; i < NUM_ENEMIES; i++){
+        if(enemies[i].get_strength() > 0){
+        enemies[i].set_strength(old_strength[i]);
+        }
+      }
+      }
   }
     
     // sets up a new game of Space Invaders
