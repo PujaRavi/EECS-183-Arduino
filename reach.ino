@@ -99,6 +99,9 @@ class Invader {
     int get_strength() const {
       return strength;
     }
+    void set_strength(int input) {
+      strenght = input;
+    }
 
     // Moves the Invader down the screen by one row
     // Modifies: y
