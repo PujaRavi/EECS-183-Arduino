@@ -322,11 +322,11 @@ class Player {
     
     // setter
     void set_x(int x_arg) {
-      if(x_arg < 1) {
-        x = 1;
+      if(x_arg < 0) {
+        x = 0;
       }
-      else if (x_arg > 30) {
-        x = 30;
+      else if (x_arg > 31) {
+        x = 31;
       }
       else {
         x = x_arg;
