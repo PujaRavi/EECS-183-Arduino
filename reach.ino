@@ -151,7 +151,7 @@ class Invader {
       strength--;
       if(strength > 0){
         draw();
-      } else{
+      } else {
         erase();
       }
 
