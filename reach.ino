@@ -100,7 +100,7 @@ class Invader {
       return strength;
     }
     void set_strength(int input) {
-      strenght = input;
+      strength = input;
     }
 
     // Moves the Invader down the screen by one row
@@ -444,12 +444,6 @@ class Powerup {
         player.one_up();
       }
     }
-    
-    void weaken_invaders(Game &game) {
-      if (type == 2)
-        game.weaken();
-    }
-
   private:
     int type;
     int duration;
