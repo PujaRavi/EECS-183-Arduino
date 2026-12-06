@@ -390,6 +390,13 @@ class Powerup {
     // Constructor
    Powerup() {
       type = random(0,3);
+    }
+
+    void drop() {  
+      if (random(0,10) < 7) {
+        // Powerup drop chance is 30%
+        return;
+      }
       if (type == 0) {
         duration = 0;
       } else if (type == 1) {
@@ -397,7 +404,10 @@ class Powerup {
       } else if (type == 2) {
         duration = 5000;
       }
+
+      type = random(0,3);
     }
+      
 
     void tick() {
       // decrements duration
@@ -538,11 +548,19 @@ class Game {
 
               enemies[i].hit(ball.get_damage());
               ball.hit();
+              
+              if (enemies[i].get_strength() <= 0) {
+                powerup.drop();
+              }
 
             } else if ((x_difference == 1 || x_difference == 2) && ball.get_y() <= enemy_y + 2) {
 
               enemies[i].hit(ball.get_damage());
               ball.hit();
+
+              if (enemies[i].get_strength() <= 0) {
+                powerup.drop();
+              }
             }
           }
         }
@@ -641,7 +659,6 @@ class Game {
       }
       enemy_time = millis();
       ball_time = millis();
-      ball.set_damage(1);
     }
 
   private:
@@ -651,6 +668,7 @@ class Game {
     Player player;
     Cannonball ball;
     Invader enemies[NUM_ENEMIES];
+    Powerup powerup;
 
     // check if player defeated all invaders in current level
     bool level_cleared() {
