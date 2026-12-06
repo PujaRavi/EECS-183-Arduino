@@ -394,28 +394,7 @@ class Powerup {
     // Constructor
    Powerup() {
       type = random(0,3);
-    }
-
-    void drop() {  
-      if (random(0,10) < 10) {
-        // Powerup drop chance is 30%
-        return;
-      }
-      if (type == 0) {
-        powerup.on_one_up(player);
-        duration = 0;
-      } else if (type == 1) {
-        powerup.on_strong_ball(ball);
-        duration = 5000;
-      } else if (type == 2) {
-        powerup.weaken_invaders(game);
-        duration = 5000;
-      }
-
-      type = random(0,3);
-    }
-      
-
+   }
     void tick() {
       // decrements duration
       if (duration > 0) {
