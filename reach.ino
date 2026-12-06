@@ -147,11 +147,12 @@ class Invader {
     // Invader is hit by a Cannonball.
     // Modifies: strength
     // calls: draw, erase
-    void hit() {
-      strength--;
+    void hit(int damage) {
+      strength -= damage;
       if(strength > 0){
         draw();
       } else {
+        
         erase();
       }
 
@@ -535,12 +536,12 @@ class Game {
           
             if ((x_difference == 0 || x_difference == 3) && ball.get_y() <= enemy_y + 3) {
 
-              enemies[i].hit();
+              enemies[i].hit(ball.get_damage());
               ball.hit();
 
             } else if ((x_difference == 1 || x_difference == 2) && ball.get_y() <= enemy_y + 2) {
 
-              enemies[i].hit();
+              enemies[i].hit(ball.get_damage());
               ball.hit();
             }
           }
