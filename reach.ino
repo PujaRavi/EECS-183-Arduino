@@ -16,7 +16,7 @@ const int BUTTON_PIN_NUMBER = 10;
 
 // global constant for the number of Invaders in the game
 const int NUM_ENEMIES = 16;
-const int ROW_SIZE = 8;
+const int ROW_SIZE = 7;
 const int INVADER_TICK = 2000;
 const int BALL_TICK = 50;
 
@@ -66,23 +66,27 @@ class Invader {
       x = 0;
       y = 0;
       strength = 0;
+      move_left = true;
     }
     // sets values for private date members x and y
     Invader(int x_arg, int y_arg) {
       x = x_arg;
       y = y_arg;
+      move_left = true;
     }
     // sets values for private data members
     Invader(int x_arg, int y_arg, int strength_arg) {
       x = x_arg;
       y = y_arg;
       strength = strength_arg;
+      move_left = true;
     }
     // sets values for private data members
     void initialize(int x_arg, int y_arg, int strength_arg) {
       x = x_arg;
       y = y_arg;
       strength = strength_arg;
+      move_left = true;
     }
     
     // getters
@@ -99,7 +103,13 @@ class Invader {
     // Moves the Invader down the screen by one row
     // Modifies: y
     void move() {
-      y++;
+      y++;      
+      if (move_left) {
+        x -= 2;
+        move_left = false;
+      } else {
+        x += 2;
+      }
     }
     
     // draws the Invader if its strength is greater than 0
@@ -152,6 +162,7 @@ class Invader {
     int x;
     int y;
     int strength;
+    bool move_left;
     
     // draws the Invader
     void draw_with_rgb(Color body_color, Color eye_color) {
@@ -522,7 +533,7 @@ class Game {
       // Initialize enemies based on level
       for (int i = 0; i < NUM_ENEMIES; i++) {
         // Invaders are 4 wide and 4 tall
-        int x = (i % ROW_SIZE) * 4;
+        int x = (i % ROW_SIZE) * 4 + 2;
         int y = 0;
         if (i >= ROW_SIZE) {
           y = 4;
