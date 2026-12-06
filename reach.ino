@@ -397,7 +397,7 @@ class Powerup {
     }
 
     void drop() {  
-      if (random(0,10) < 7) {
+      if (random(0,10) < 10) {
         // Powerup drop chance is 30%
         return;
       }
