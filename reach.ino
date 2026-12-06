@@ -429,6 +429,12 @@ class Powerup {
         player.one_up();
       }
     }
+    
+    void weaken_invaders(Game &game) {
+      if (type == 2)
+        game.weaken();
+    }
+}
   private:
     int type;
     int duration;
