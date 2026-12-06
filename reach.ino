@@ -570,15 +570,15 @@ class Game {
               if (enemies[i].get_strength() <= 0) {
                 if (random(0,10) >= 0) {
                   // Power up drops
-                  if (type == 0) {
+                  if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
                     powerup.set_duration(0);
-                  } else if (type == 1) {
+                  } else if (powerup.get_type() == 1) {
                     // strength
                     powerup.on_strong_ball(ball);
                     powerup.set_duration(5000);
-                  } else if (type == 2) {
+                  } else if (powerup.get_type() == 2) {
                     // weaken
                     weaken_invaders(game);
                     powerup.set_duration(5000);
