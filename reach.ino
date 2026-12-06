@@ -402,6 +402,7 @@ class Powerup {
         return;
       }
       if (type == 0) {
+        powerup.on_one_up(player);
         duration = 0;
       } else if (type == 1) {
         duration = 5000;
@@ -425,6 +426,7 @@ class Powerup {
       type = input;
       return;
     }
+
 
     void set_duration(int input) {
       duration = input;
