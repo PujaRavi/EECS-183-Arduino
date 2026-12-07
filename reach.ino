@@ -663,7 +663,8 @@ class Game {
       ball.reset();
       powerup.set_duration(0);
       powerup.set_type(random(0,3));
-      restore();
+      ball.set_damage(1);
+      power.set_duration(0);
       print_level(level);
       print_lives(player.get_lives());
 
