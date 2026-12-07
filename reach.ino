@@ -15,10 +15,11 @@ const int POTENTIOMETER_PIN_NUMBER = 5;
 const int BUTTON_PIN_NUMBER = 10;
 
 // global constant for the number of Invaders in the game
-const int NUM_ENEMIES = 16;
+const int NUM_ENEMIES = 14;
 const int ROW_SIZE = 7;
 const int INVADER_TICK = 2000;
 const int BALL_TICK = 50;
+const int POWERUP_TICK = 1000;
 
 // a global variable that represents the LED screen
 RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
@@ -156,10 +157,8 @@ class Invader {
       if(strength > 0){
         draw();
       } else {
-        
         erase();
       }
-
     }
 
   private:
@@ -172,21 +171,21 @@ class Invader {
     void draw_with_rgb(Color body_color, Color eye_color) {
       int start_x = get_x();
       int start_y = get_y();
-                matrix.drawPixel(start_x, start_y, BLACK.to_333());
-                matrix.drawPixel(start_x+1, start_y, body_color.to_333());
-                matrix.drawPixel(start_x+2, start_y, body_color.to_333());
-                matrix.drawPixel(start_x+3, start_y, BLACK.to_333());
-                matrix.drawPixel(start_x, start_y+1,  body_color.to_333());
-                matrix.drawPixel(start_x+1, start_y+1, eye_color.to_333());
-                matrix.drawPixel(start_x+2, start_y+1, eye_color.to_333());
-                matrix.drawPixel(start_x+3, start_y+1, body_color.to_333());
-                matrix.drawPixel(start_x, start_y+2,  body_color.to_333());
-                matrix.drawPixel(start_x+1, start_y+2, body_color.to_333());
-                matrix.drawPixel(start_x+2, start_y+2, body_color.to_333());
-                matrix.drawPixel(start_x+3, start_y+2, body_color.to_333());
-                matrix.drawPixel(start_x, start_y+3,  body_color.to_333());
-                matrix.drawPixel(start_x+3, start_y+3, body_color.to_333());
-          }
+      matrix.drawPixel(start_x, start_y, BLACK.to_333());
+      matrix.drawPixel(start_x+1, start_y, body_color.to_333());
+      matrix.drawPixel(start_x+2, start_y, body_color.to_333());
+      matrix.drawPixel(start_x+3, start_y, BLACK.to_333());
+      matrix.drawPixel(start_x, start_y+1,  body_color.to_333());
+      matrix.drawPixel(start_x+1, start_y+1, eye_color.to_333());
+      matrix.drawPixel(start_x+2, start_y+1, eye_color.to_333());
+      matrix.drawPixel(start_x+3, start_y+1, body_color.to_333());
+      matrix.drawPixel(start_x, start_y+2,  body_color.to_333());
+      matrix.drawPixel(start_x+1, start_y+2, body_color.to_333());
+      matrix.drawPixel(start_x+2, start_y+2, body_color.to_333());
+      matrix.drawPixel(start_x+3, start_y+2, body_color.to_333());
+      matrix.drawPixel(start_x, start_y+3,  body_color.to_333());
+      matrix.drawPixel(start_x+3, start_y+3, body_color.to_333());
+    }
 };
 
 class Cannonball {
@@ -305,7 +304,7 @@ class Player {
   public:
     Player() {
       x = 0;
-      y = 14;
+      y = 13;
       lives = 3;
     }
     
@@ -322,11 +321,11 @@ class Player {
     
     // setter
     void set_x(int x_arg) {
-      if(x_arg < 1) {
-        x = 1;
+      if(x_arg < 0) {
+        x = 0;
       }
-      else if (x_arg > 30) {
-        x = 30;
+      else if (x_arg > 31) {
+        x = 31;
       }
       else {
         x = x_arg;
@@ -361,7 +360,9 @@ class Player {
     }
 
     void one_up() {
-      lives++;
+      if (lives < 10) {
+        lives++;
+      }
       draw_with_rgb(GREEN);
       delay(300);
       draw();
@@ -394,6 +395,7 @@ class Powerup {
     // Constructor
    Powerup() {
       type = random(0,3);
+      duration = 0;
    }
     void tick() {
       // decrements duration
@@ -443,27 +445,30 @@ class Game {
   public:
     Game() {
       level = 0;
+      drop_chance = 100;
     }
 
     void weaken() {
-      const int WEAKEN_TIME = millis();
-      int old_strength[NUM_ENEMIES];
+      // Save old strength values
       for (int i = 0; i < NUM_ENEMIES; i++) {
-          old_strength[i] = enemies[i].get_strength();
+        old_strength[i] = enemies[i].get_strength();
       }
+      // Set all invaders to 1 strength
       for (int i = 0; i < NUM_ENEMIES; i++){
         if(enemies[i].get_strength() > 0){
-        enemies[i].set_strength(1);
+          enemies[i].set_strength(1);
         }
       }
-      if (millis() - WEAKEN_TIME >= powerup.get_duration()){
-      for(int i = 0; i < NUM_ENEMIES; i++){
-        if(enemies[i].get_strength() > 0){
-        enemies[i].set_strength(old_strength[i]);
+    }
+
+    void restore() {
+      ball.set_damage(1);
+      for (int i = 0; i < NUM_ENEMIES; i++) {
+        if (enemies[i].get_strength() > 0) {
+          enemies[i].set_strength(old_strength[i]);
         }
       }
-      }
-  }
+    }
     
     // sets up a new game of Space Invaders
     // Modifies: global variable matrix
@@ -478,11 +483,33 @@ class Game {
     void update(int potentiometer_value, bool button_pressed) {
 
       // Update player position
-      int player_x = map(potentiometer_value, 0, 1023, 1, 30);
+      int player_x = map(potentiometer_value, 0, 1023, 0, 31);
 
       if (player_x != player.get_x()) {
         player.erase();
         player.set_x(player_x);
+      }
+
+      // Powerup tick
+      if (millis() - powerup_time >= POWERUP_TICK) {
+        powerup.tick();
+        powerup_time = millis();
+        if (powerup.get_duration() <= 0) {
+          restore();
+        }
+      }
+
+      // Draw HUD
+      for (int i = 0; i < player.get_lives(); i++) {
+        matrix.drawPixel(31 - i, 15, GREEN.to_333());
+      }
+      if (powerup.get_type() == 1) {
+        timer_color = WHITE;
+      } else if (powerup.get_type() == 2) {
+        timer_color = RED;
+      } 
+      for (int i = 0; i < powerup.get_duration() / 1000; i++) {
+        matrix.drawPixel(0 + i, 15, timer_color.to_333());
       }
 
       // Fire cannonball
@@ -509,7 +536,7 @@ class Game {
           int enemy_x = enemies[i].get_x();
 
           // Check for invader reaches bottom row
-          if (enemy_y >= 12) {
+          if (enemy_y >= 11) {
             level--;
             player.die();
             reset_level();
@@ -517,7 +544,7 @@ class Game {
           }
           
           // Check for invader-player collision
-          if (enemy_y >= 11 && (enemy_x == player_x || enemy_x + 3 == player_x)) {
+          if (enemy_y >= 10 && (enemy_x == player_x || enemy_x + 3 == player_x)) {
             level--;
             player.die();
             reset_level();
@@ -534,8 +561,9 @@ class Game {
               ball.hit();
               
               if (enemies[i].get_strength() <= 0) {
-                if (random(0,10) >= 0) {
+                if (random(0,100) < drop_chance) {
                   // Power up drops
+                  powerup_time = millis();
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
@@ -546,8 +574,8 @@ class Game {
                     powerup.set_duration(5000);
                   } else if (powerup.get_type() == 2) {
                     // weaken
-                    weaken();
                     powerup.set_duration(5000);
+                    weaken();
                   }
                 powerup.set_type(random(0,3));
                 }
@@ -559,7 +587,7 @@ class Game {
               ball.hit();
 
               if (enemies[i].get_strength() <= 0) {
-                if (random(0,10) >= 0) {
+                if (random(0,100) < drop_chance) {
                   // Power up drops
                   if (powerup.get_type() == 0) {
                     // one up
@@ -633,6 +661,9 @@ class Game {
     void reset_level() {
       level++;
       ball.reset();
+      powerup.set_duration(0);
+      powerup.set_type(random(0,3));
+      restore();
       print_level(level);
       print_lives(player.get_lives());
 
@@ -679,12 +710,16 @@ class Game {
 
   private:
     int level;
+    int old_strength[NUM_ENEMIES];
+    int drop_chance;
     unsigned long enemy_time;
     unsigned long ball_time;
+    unsigned long powerup_time;
     Player player;
     Cannonball ball;
     Invader enemies[NUM_ENEMIES];
     Powerup powerup;
+    Color timer_color;
 
     // check if player defeated all invaders in current level
     bool level_cleared() {
