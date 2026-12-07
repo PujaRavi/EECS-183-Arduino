@@ -561,7 +561,7 @@ class Game {
               ball.hit();
               
               if (enemies[i].get_strength() <= 0) {
-                if (random(0,100) < drop_chance) {
+                if (powerup.get_duration() <= 0 && random(0,100) < drop_chance) {
                   // Power up drops
                   powerup_time = millis();
                   if (powerup.get_type() == 0) {
@@ -587,7 +587,7 @@ class Game {
               ball.hit();
 
               if (enemies[i].get_strength() <= 0) {
-                if (random(0,100) < drop_chance) {
+                if (powerup.get_duration() <= 0 && random(0,100) < drop_chance) {
                   // Power up drops
                   if (powerup.get_type() == 0) {
                     // one up
