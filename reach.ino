@@ -501,9 +501,6 @@ class Game {
         if (powerup_active && powerup.get_duration() <= 0 && powerup.get_type() == 2) {
           restore();
         }
-        if (powerup.get_duration() <= 0) {
-          powerup.set_type(random(0,3));
-        }
       }
 
       // Draw HUD
@@ -575,6 +572,7 @@ class Game {
                   // Power up drops
                   powerup_active = true;
                   powerup_time = millis();
+                  powerup.set_type(random(0,3));
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
@@ -601,6 +599,7 @@ class Game {
                   // Power up drops
                   powerup_active = true;
                   powerup_time = millis();
+                  powerup.set_type(random(0,3));
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
@@ -674,7 +673,6 @@ class Game {
       ball.reset();
       powerup.set_duration(0);
       powerup.set_type(random(0,3));
-      ball.set_damage(1);
       powerup_active = false;
       print_level(level);
       print_lives(player.get_lives());
