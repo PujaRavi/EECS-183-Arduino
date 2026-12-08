@@ -445,7 +445,7 @@ class Game {
   public:
     Game() {
       level = 0;
-      drop_chance = 100;
+      drop_chance = 10;
       powerup_active = false;
     }
 
