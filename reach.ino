@@ -496,7 +496,7 @@ class Game {
       if (millis() - powerup_time >= POWERUP_TICK) {
         powerup.tick();
         powerup_time = millis();
-        if (powerup.get_duration() <= 0) {
+        if (powerup_active && powerup.get_duration() <= 0 && powerup.get_type() == 2) {
           restore();
         }
       }
