@@ -364,7 +364,7 @@ class Player {
         lives++;
       }
       draw_with_rgb(GREEN);
-      delay(300);
+      delay(1000);
       draw();
     }
 
