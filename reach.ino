@@ -703,9 +703,11 @@ class Game {
 
         }
         enemies[i].initialize(x, y, strength);
+        old_strength[i] = strength;
       }
       enemy_time = millis();
       ball_time = millis();
+      powerup_time = millis();
     }
 
   private:
