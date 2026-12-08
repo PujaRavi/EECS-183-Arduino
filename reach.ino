@@ -577,6 +577,7 @@ class Game {
                     // one up
                     powerup.on_one_up(player);
                     powerup.set_duration(0);
+                    powerup_active = false;
                   } else if (powerup.get_type() == 1) {
                     // strength
                     powerup.on_strong_ball(ball);
@@ -604,6 +605,7 @@ class Game {
                     // one up
                     powerup.on_one_up(player);
                     powerup.set_duration(0);
+                    powerup_active = false;
                   } else if (powerup.get_type() == 1) {
                     // strength
                     powerup.on_strong_ball(ball);
