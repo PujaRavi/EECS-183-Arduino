@@ -499,6 +499,9 @@ class Game {
         if (powerup_active && powerup.get_duration() <= 0 && powerup.get_type() == 2) {
           restore();
         }
+        if (powerup.get_duration() <= 0) {
+          powerup.set_type(random(0,3));
+        }
       }
 
       // Draw HUD
@@ -583,7 +586,6 @@ class Game {
                     weaken();
                     powerup.set_duration(5000);
                   }
-                powerup.set_type(random(0,3));
                 }
               }
 
@@ -610,7 +612,6 @@ class Game {
                     weaken();
                     powerup.set_duration(5000);
                   }
-                powerup.set_type(random(0,3));
                 }
               }
             }
