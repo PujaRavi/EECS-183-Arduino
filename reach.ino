@@ -673,6 +673,7 @@ class Game {
     void reset_level() {
       level++;
       ball.reset();
+      ball.set_damage(1);
       powerup.set_duration(0);
       powerup.set_type(random(0,3));
       powerup_active = false;
