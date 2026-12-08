@@ -580,6 +580,7 @@ class Game {
                     powerup.set_duration(5000);
                   } else if (powerup.get_type() == 2) {
                     // weaken
+                    weaken();
                     powerup.set_duration(5000);
                   }
                 powerup.set_type(random(0,3));
