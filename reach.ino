@@ -596,6 +596,7 @@ class Game {
                 if (!powerup_active && random(0,100) < drop_chance) {
                   // Power up drops
                   powerup_active = true;
+                  powerup_time = millis();
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
