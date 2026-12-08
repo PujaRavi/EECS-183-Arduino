@@ -465,9 +465,11 @@ class Game {
     void restore() {
       ball.set_damage(1);
       powerup_active = false;
-      for (int i = 0; i < NUM_ENEMIES; i++) {
-        if (enemies[i].get_strength() > 0) {
-          enemies[i].set_strength(old_strength[i]);
+      if (powerup.get_type() == 2) {
+        for (int i = 0; i < NUM_ENEMIES; i++) {
+          if (enemies[i].get_strength() > 0) {
+            enemies[i].set_strength(old_strength[i]);
+          }
         }
       }
     }
