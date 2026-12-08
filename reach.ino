@@ -446,6 +446,7 @@ class Game {
     Game() {
       level = 0;
       drop_chance = 100;
+      powerup_active = false;
     }
 
     void weaken() {
@@ -463,6 +464,7 @@ class Game {
 
     void restore() {
       ball.set_damage(1);
+      powerup_active = false;
       for (int i = 0; i < NUM_ENEMIES; i++) {
         if (enemies[i].get_strength() > 0) {
           enemies[i].set_strength(old_strength[i]);
@@ -508,8 +510,11 @@ class Game {
       } else if (powerup.get_type() == 2) {
         timer_color = RED;
       } 
+      for (int i = 0; i < 5; i++) {
+        matrix.drawPixel(i, 15, BLACK.to_333());
+      }
       for (int i = 0; i < powerup.get_duration() / 1000; i++) {
-        matrix.drawPixel(0 + i, 15, timer_color.to_333());
+        matrix.drawPixel(i, 15, timer_color.to_333());
       }
 
       // Fire cannonball
@@ -561,8 +566,9 @@ class Game {
               ball.hit();
               
               if (enemies[i].get_strength() <= 0) {
-                if (powerup.get_duration() <= 0 && random(0,100) < drop_chance) {
+                if (!powerup_active && random(0,100) < drop_chance) {
                   // Power up drops
+                  powerup_active = true;
                   powerup_time = millis();
                   if (powerup.get_type() == 0) {
                     // one up
@@ -575,7 +581,6 @@ class Game {
                   } else if (powerup.get_type() == 2) {
                     // weaken
                     powerup.set_duration(5000);
-                    weaken();
                   }
                 powerup.set_type(random(0,3));
                 }
@@ -587,8 +592,9 @@ class Game {
               ball.hit();
 
               if (enemies[i].get_strength() <= 0) {
-                if (powerup.get_duration() <= 0 && random(0,100) < drop_chance) {
+                if (!powerup_active && random(0,100) < drop_chance) {
                   // Power up drops
+                  powerup_active = true;
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
@@ -664,6 +670,7 @@ class Game {
       powerup.set_duration(0);
       powerup.set_type(random(0,3));
       ball.set_damage(1);
+      powerup_active = false;
       print_level(level);
       print_lives(player.get_lives());
 
@@ -714,6 +721,7 @@ class Game {
     int level;
     int old_strength[NUM_ENEMIES];
     int drop_chance;
+    bool powerup_active;
     unsigned long enemy_time;
     unsigned long ball_time;
     unsigned long powerup_time;
