@@ -17,7 +17,6 @@ const int BUTTON_PIN_NUMBER = 10;
 // global constant for the number of Invaders in the game
 const int NUM_ENEMIES = 14;
 const int ROW_SIZE = 7;
-const int INVADER_TICK = 2000;
 const int BALL_TICK = 50;
 const int POWERUP_TICK = 1000;
 
@@ -625,7 +624,7 @@ class Game {
       }
       
       // Invader tick
-      if (millis() - enemy_time >= INVADER_TICK) {
+      if (millis() - enemy_time >= invader_tick) {
 
         bool bottom_row_alive = false;
         // Check if bottom row is alive
@@ -729,6 +728,7 @@ class Game {
     int level;
     int old_strength[NUM_ENEMIES];
     int drop_chance;
+    int invader_tick;
     bool powerup_active;
     unsigned long enemy_time;
     unsigned long ball_time;
@@ -771,6 +771,7 @@ class Game {
 
     void choose_difficulty() {
       const int drop_rates[] = {90, 50, 20};
+      const int invader_speed[] = {2000, 1000, 500}
       int previous_choice = -1;
       bool button_ready = false;
 
@@ -792,6 +793,7 @@ class Game {
           delay(20);
           if (digitalRead(BUTTON_PIN_NUMBER) == HIGH) {
             drop_chance = drop_rates[choice];
+            invader_tick = invader_speed[choice];
             break;
           }
         }
