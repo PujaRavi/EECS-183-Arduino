@@ -477,6 +477,7 @@ class Game {
     // sets up a new game of Space Invaders
     // Modifies: global variable matrix
     void setup_game() {
+      choose_difficulty();
       level = 0;
       player.set_lives(3);
     }
@@ -736,6 +737,66 @@ class Game {
     Invader enemies[NUM_ENEMIES];
     Powerup powerup;
     Color timer_color;
+
+
+
+    void draw_menu_labels(int choice) {
+      matrix.fillScreen(BLACK.to_333());
+      matrix.setTextSize(1);
+      matrix.setTextColor(WHITE.to_333());
+      matrix.setCursor(0, 0);
+      matrix.print("Start");
+
+      // curr difficulty on second row.
+      matrix.setCursor(0, 8);
+        if (choice == 0) {
+          matrix.setTextColor(GREEN.to_333());
+          matrix.print("Easy");
+        } 
+        else if (choice == 1) {
+          matrix.setTextColor(YELLOW.to_333());
+          matrix.print("Med");
+        }
+        else {
+          matrix.setTextColor(RED.to_333());
+          matrix.print("Hard");
+        }
+}
+
+    void choose_difficulty() {
+      const int drop_rates[] = {90, 50, 20};
+      int previous_choice = -1;
+      bool button_ready = false;
+
+      while (true) {
+        // Divide the knob range into three choices: 0, 1, or 2.
+        int choice = analogRead(POTENTIOMETER_PIN_NUMBER) / 342;
+
+        // Draw the menu the first time and whenever the choice changes.
+        if (choice != previous_choice) {
+          draw_menu_labels(choice);
+          previous_choice = choice;
+        }
+
+        // Wait for a fresh press, even if the button was held during reset.
+        if (digitalRead(BUTTON_PIN_NUMBER) == LOW) {
+          button_ready = true;
+        } 
+        else if (button_ready) {
+          delay(20);
+          if (digitalRead(BUTTON_PIN_NUMBER) == HIGH) {
+            drop_chance = drop_rates[choice];
+            break;
+          }
+        }
+
+        
+      }
+
+    }
+
+
+
 
     // check if player defeated all invaders in current level
     bool level_cleared() {
