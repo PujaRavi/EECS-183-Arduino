@@ -368,9 +368,7 @@ class Player {
       if (lives < 10) {
         lives++;
       }
-      draw_with_rgb(GREEN);
-      delay(500);
-      draw();
+      color = GREEN;
     }
 
   private:
@@ -779,7 +777,7 @@ class Game {
 
     void choose_difficulty() {
       const int drop_rates[] = {90, 50, 20};
-      const int invader_speed[] = {2000, 1000, 500}
+      const int invader_speed[] = {2000, 1000, 500};
       int previous_choice = -1;
       bool button_ready = false;
 
