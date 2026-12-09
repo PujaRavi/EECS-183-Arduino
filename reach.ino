@@ -17,7 +17,6 @@ const int BUTTON_PIN_NUMBER = 10;
 // global constant for the number of Invaders in the game
 const int NUM_ENEMIES = 14;
 const int ROW_SIZE = 7;
-const int INVADER_TICK = 2000;
 const int BALL_TICK = 50;
 const int POWERUP_TICK = 1000;
 
@@ -306,6 +305,7 @@ class Player {
       x = 0;
       y = 13;
       lives = 3;
+      color = AQUA;
     }
     
     // getters
@@ -332,6 +332,11 @@ class Player {
       }
     }
 
+    void set_color(Color input) {
+      color = input;
+      return;
+    }
+
     void set_lives(int lives_arg) {
         if (lives_arg >= 0) {
           lives = lives_arg;
@@ -350,7 +355,7 @@ class Player {
     // draws the Player
     // calls: draw_with_rgb
     void draw() {
-      draw_with_rgb(AQUA);
+      draw_with_rgb(color);
     }
     
     // draws black where the Player used to be
@@ -363,9 +368,7 @@ class Player {
       if (lives < 10) {
         lives++;
       }
-      draw_with_rgb(GREEN);
-      delay(500);
-      draw();
+      color = GREEN;
     }
 
   private:
@@ -373,6 +376,7 @@ class Player {
     int x;
     int y;
     int lives;
+    Color color;
 
     // sets private data members x and y to initial values
     void initialize(int x_arg, int y_arg) {
@@ -464,6 +468,7 @@ class Game {
 
     void restore() {
       ball.set_damage(1);
+      player.set_color(AQUA);
       powerup_active = false;
       if (powerup.get_type() == 2) {
         for (int i = 0; i < NUM_ENEMIES; i++) {
@@ -476,6 +481,7 @@ class Game {
     
     // sets up a new game of Space Invaders
     // Modifies: global variable matrix
+
     void setup_game() {
       choose_difficulty();
       level = 0;
@@ -512,7 +518,9 @@ class Game {
         timer_color = WHITE;
       } else if (powerup.get_type() == 2) {
         timer_color = RED;
-      } 
+      } else if (powerup.get_type() == 0) {
+        timer_color = BLACK;
+      }
       for (int i = 0; i < 5; i++) {
         matrix.drawPixel(i, 15, BLACK.to_333());
       }
@@ -577,8 +585,8 @@ class Game {
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
-                    powerup.set_duration(0);
-                    powerup_active = false;
+                    player.set_color(GREEN);
+                    powerup.set_duration(1000);
                   } else if (powerup.get_type() == 1) {
                     // strength
                     powerup.on_strong_ball(ball);
@@ -605,8 +613,8 @@ class Game {
                   if (powerup.get_type() == 0) {
                     // one up
                     powerup.on_one_up(player);
-                    powerup.set_duration(0);
-                    powerup_active = false;
+                    powerup.set_duration(1000);
+                    player.set_color(GREEN);
                   } else if (powerup.get_type() == 1) {
                     // strength
                     powerup.on_strong_ball(ball);
@@ -624,7 +632,7 @@ class Game {
       }
       
       // Invader tick
-      if (millis() - enemy_time >= INVADER_TICK) {
+      if (millis() - enemy_time >= invader_tick) {
 
         bool bottom_row_alive = false;
         // Check if bottom row is alive
@@ -674,10 +682,8 @@ class Game {
     void reset_level() {
       level++;
       ball.reset();
-      ball.set_damage(1);
       powerup.set_duration(0);
-      powerup.set_type(random(0,3));
-      powerup_active = false;
+      restore();
       print_level(level);
       print_lives(player.get_lives());
 
@@ -728,6 +734,7 @@ class Game {
     int level;
     int old_strength[NUM_ENEMIES];
     int drop_chance;
+    int invader_tick;
     bool powerup_active;
     unsigned long enemy_time;
     unsigned long ball_time;
@@ -737,6 +744,11 @@ class Game {
     Invader enemies[NUM_ENEMIES];
     Powerup powerup;
     Color timer_color;
+
+
+
+
+
 
 
 
@@ -765,6 +777,7 @@ class Game {
 
     void choose_difficulty() {
       const int drop_rates[] = {90, 50, 20};
+      const int invader_speed[] = {2000, 1750, 1500};
       int previous_choice = -1;
       bool button_ready = false;
 
@@ -786,6 +799,7 @@ class Game {
           delay(20);
           if (digitalRead(BUTTON_PIN_NUMBER) == HIGH) {
             drop_chance = drop_rates[choice];
+            invader_tick = invader_speed[choice];
             break;
           }
         }
@@ -794,6 +808,10 @@ class Game {
       }
 
     }
+
+
+
+
 
 
 
