@@ -682,10 +682,8 @@ class Game {
     void reset_level() {
       level++;
       ball.reset();
-      ball.set_damage(1);
       powerup.set_duration(0);
-      powerup.set_type(random(0,3));
-      powerup_active = false;
+      restore();
       print_level(level);
       print_lives(player.get_lives());
 
@@ -779,7 +777,7 @@ class Game {
 
     void choose_difficulty() {
       const int drop_rates[] = {90, 50, 20};
-      const int invader_speed[] = {2000, 1000, 500};
+      const int invader_speed[] = {2000, 1750, 1500};
       int previous_choice = -1;
       bool button_ready = false;
 
